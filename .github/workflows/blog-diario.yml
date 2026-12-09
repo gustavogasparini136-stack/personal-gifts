@@ -2,15 +2,14 @@ name: Site e post diário do blog
 
 # Publica a pasta lp/ no GitHub Pages.
 # - A cada push na main: publica o site como está.
-# - Todo dia às 07:00 de Brasília: escreve o post do dia com a Claude, faz commit e publica.
-#   Se o secret ANTHROPIC_API_KEY não existir, pula o post e só publica o site.
+#   Os posts do blog (2 por semana) são escritos por uma tarefa agendada da Claude na nuvem,
+#   que faz o commit na main; o push dispara esta publicação.
+# - Execução manual (Actions > Run workflow): escreve um post via API se o secret
+#   ANTHROPIC_API_KEY existir; sem ele, só publica o site.
 
 on:
   push:
     branches: [main]
-  schedule:
-    # 10:00 UTC = 07:00 em Brasília
-    - cron: "0 10 * * *"
   workflow_dispatch: {}
 
 permissions:
