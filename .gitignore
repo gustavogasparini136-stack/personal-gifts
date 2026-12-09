@@ -1,0 +1,16 @@
+# Material de trabalho (fica só no computador)
+*.zip
+pdf_imgs/
+pdf_pages/
+logos_raw/
+logos.json
+logos_annot.png
+sheet_*.png
+mobile-preview.jpg
+modelo/
+gerar_modelo.py
+CONTEXTO-PERSONAL-GIFTS.md
+.claude/
+__pycache__/
+*.pyc
+.env

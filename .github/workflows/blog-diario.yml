@@ -1,0 +1,72 @@
+name: Site e post diário do blog
+
+# Publica a pasta lp/ no GitHub Pages.
+# - A cada push na main: publica o site como está.
+# - Todo dia às 07:00 de Brasília: escreve o post do dia com a Claude, faz commit e publica.
+#   Se o secret ANTHROPIC_API_KEY não existir, pula o post e só publica o site.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # 10:00 UTC = 07:00 em Brasília
+    - cron: "0 10 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        if: github.event_name != 'push'
+        with:
+          python-version: "3.12"
+
+      - name: Gerar o post de hoje e reconstruir o blog
+        if: github.event_name != 'push'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::warning::Secret ANTHROPIC_API_KEY não configurado. Post do dia pulado."
+            exit 0
+          fi
+          pip install anthropic
+          python blog/gerar_post.py --novo --build
+
+      - name: Salvar o post no repositório
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "blog-bot"
+          git config user.email "blog-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "blog: post de $(date -u +%Y-%m-%d)" || { echo "nada para commitar"; exit 0; }
+          git push
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: lp
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
