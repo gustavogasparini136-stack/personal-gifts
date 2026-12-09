@@ -301,7 +301,7 @@ def card(p: dict, rel_img: str, rel_post: str, destaque: bool = False) -> str:
 def render_index(posts: list[dict]) -> str:
     wa = wa_url("Olá! Vim pelo blog da Personal Gift's e gostaria de um orçamento.")
     head = HEAD.format(title="Blog | Personal Gift's — ideias de presentes corporativos personalizados",
-                       desc="Ideias, tendências e dicas de compra de presentes corporativos personalizados, publicadas toda manhã pela Personal Gift's.",
+                       desc="Ideias, tendências e dicas de compra de presentes corporativos personalizados da Personal Gift's.",
                        canonical=f"{SITE_URL}/blog/", og_image=f"{SITE_URL}/img/n31.jpg", og_type="website",
                        site=SITE_URL, rel="..", css="blog.css", blog="./", wa_url=wa, extra_head="")
     cards = "".join(card(p, "..", "posts/", destaque=(i == 0)) for i, p in enumerate(posts))
@@ -310,7 +310,7 @@ def render_index(posts: list[dict]) -> str:
   <div class="wrap">
     <div class="eyebrow">Blog</div>
     <h1>Ideias para presentear <em>com intenção</em>.</h1>
-    <p class="lead">Um artigo novo toda manhã sobre kits, brindes, datas comemorativas e como escolher bem. Para quem cuida de pessoas, marca e relacionamento.</p>
+    <p class="lead">Artigos novos toda semana sobre kits, brindes, datas comemorativas e como escolher bem. Para quem cuida de pessoas, marca e relacionamento.</p>
   </div>
 </section>
 <section class="light">

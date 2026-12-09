@@ -1,6 +1,6 @@
 # Blog automático da Personal Gift's
 
-Um artigo novo toda manhã sobre presentes corporativos, escrito pela Claude e publicado no site.
+Dois artigos novos por semana (segunda e quinta) sobre presentes corporativos, escrito pela Claude e publicado no site.
 
 ## Como funciona
 
