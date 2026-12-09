@@ -121,6 +121,13 @@ header.scrolled .logo img{height:46px}
 .stat::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-130%);animation:shine 5.5s var(--ease) infinite}
 .stat:nth-child(2)::before{animation-delay:.6s}.stat:nth-child(3)::before{animation-delay:1.2s}
 @keyframes shine{0%{transform:translateX(-130%)}35%{transform:translateX(130%)}100%{transform:translateX(130%)}}
+@keyframes goldsweep{0%{transform:translateX(-130%)}60%{transform:translateX(130%)}100%{transform:translateX(130%)}}
+/* celular: botões dourados cintilando, com um brilho passando bem devagar */
+@media (max-width:640px) and (prefers-reduced-motion:no-preference){
+  .btn-gold{background:linear-gradient(135deg,#D9B45C 0%,var(--gold) 45%,#B88E34 100%);box-shadow:0 8px 26px rgba(201,162,74,.3),inset 0 1px 0 rgba(255,255,255,.35)}
+  .btn-gold::before{background:linear-gradient(110deg,transparent 20%,rgba(255,246,214,.25) 38%,rgba(255,255,255,.75) 50%,rgba(255,246,214,.25) 62%,transparent 80%);filter:blur(6px);animation:goldsweep 6s cubic-bezier(.45,0,.25,1) infinite}
+  .mobile-bar .btn-gold::before{animation-delay:1.5s}
+}
 .stat b{display:block;font-family:var(--sans);font-weight:600;font-size:2.1rem;line-height:1;letter-spacing:-.01em;color:var(--gold-ink);font-variant-numeric:lining-nums;position:relative}
 .stat b span{display:inline;font:inherit;color:inherit;letter-spacing:inherit}
 .stat > span{display:block;margin-top:9px;font-size:.66rem;line-height:1.4;letter-spacing:.16em;text-transform:uppercase;color:rgba(58,46,18,.8);font-weight:600;position:relative}
