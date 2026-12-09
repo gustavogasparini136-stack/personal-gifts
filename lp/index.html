@@ -845,7 +845,9 @@ body.settled .hero .lead,body.settled .hero-cta,body.settled .hero-stats{opacity
   function openWA(text, ctx){
     track('lead_whatsapp', ctx);
     var url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text);
-    var w = window.open(url, '_blank', 'noopener'); if(!w) location.href = url;
+    // 'noopener' faz window.open devolver null mesmo quando abre, o que disparava o fallback e abria o WhatsApp duas vezes
+    var w = window.open(url, '_blank');
+    if (w) { try { w.opener = null; } catch(e){} } else { location.href = url; }
   }
   document.querySelectorAll('.js-wa').forEach(function(a){
     a.addEventListener('click', function(e){ e.preventDefault();
